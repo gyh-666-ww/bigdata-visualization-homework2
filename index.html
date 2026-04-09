@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OECD国家人均温室气体排放交互可视化</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <h1>OECD国家人均温室气体排放交互探索</h1>
+        <p class="subtitle">研究问题：哪些国家排放高于整体水平？不同年份与国家分组下的变化趋势如何？</p>
+      </div>
+      <nav>
+        <a href="./report.html" target="_blank" rel="noopener">查看说明文档</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="panel controls">
+        <h2>筛选与交互</h2>
+
+        <label>
+          年份
+          <div class="row">
+            <input id="yearRange" type="range" />
+            <span id="yearValue"></span>
+          </div>
+        </label>
+
+        <label>
+          区域类型
+          <select id="scopeSelect">
+            <option value="all">全部（国家+区域聚合）</option>
+            <option value="country">仅国家（ISO 3位代码）</option>
+          </select>
+        </label>
+
+        <label>
+          显示前 N 个对象
+          <input id="topN" type="number" min="5" max="80" step="1" value="20" />
+        </label>
+
+        <label>
+          选择国家查看趋势（可多选）
+          <select id="countrySelect" multiple size="10"></select>
+        </label>
+
+        <button id="resetBtn" type="button">重置选择</button>
+      </aside>
+
+      <section class="panel viz">
+        <h2>主图：当前年份人均排放最高的前N个对象</h2>
+        <svg id="barChart" width="920" height="420"></svg>
+      </section>
+
+      <section class="panel viz">
+        <h2>联动图：所选国家年度趋势</h2>
+        <svg id="lineChart" width="920" height="420"></svg>
+      </section>
+
+      <section class="panel note">
+        <h2>关键发现</h2>
+        <ul id="insights"></ul>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
